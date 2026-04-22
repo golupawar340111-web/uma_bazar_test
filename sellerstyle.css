@@ -1,0 +1,221 @@
+/* --- DREAM LOOM CORE VARIABLES --- */
+:root {
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-white: #F6F1E7;
+    --charcoal: #222222;
+    --brass-foil: rgba(212, 160, 23, 0.4);
+    --soft-blush: #EED5D2;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--khadi-white);
+    background-image: radial-gradient(var(--brass-foil) 1px, transparent 1px);
+    background-size: 30px 30px; /* Subtle pattern */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--charcoal);
+}
+
+/* --- CONTAINER --- */
+.reg-container {
+    width: 100%;
+    max-width: 450px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--brass-foil);
+    border-radius: 35px;
+    padding: 30px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+}
+
+/* --- TAB BOX --- */
+.tab-box {
+    display: flex;
+    background: rgba(0,0,0,0.05);
+    padding: 5px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.tab-box button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+    color: var(--charcoal);
+}
+
+.tab-box button.active {
+    background: #fff;
+    color: var(--indigo-night);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* --- HEADER & STEPS --- */
+.header-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-box i {
+    font-size: 2.5rem;
+    color: var(--earth-clay);
+    margin-bottom: 10px;
+}
+
+.header-box h2 {
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.step-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.step {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--brass-foil);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #aaa;
+    transition: 0.4s;
+}
+
+.step.active {
+    background: var(--indigo-night);
+    color: #fff;
+    border-color: var(--indigo-night);
+    transform: scale(1.2);
+}
+
+/* --- FORM STEPS --- */
+.form-step {
+    display: none;
+    animation: slideIn 0.5s ease forwards;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.form-step h3 {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: var(--patina-green);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- INPUTS --- */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--charcoal);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: rgba(255,255,255,0.5);
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--haldi-glow);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(233, 180, 76, 0.1);
+}
+
+.dual-input {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- BUTTONS --- */
+.btn-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+button.next-btn, button.submit-btn {
+    flex: 2;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    background: var(--charcoal);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.prev-btn {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid var(--brass-foil);
+    border-radius: 15px;
+    background: none;
+    cursor: pointer;
+}
+
+button.next-btn:hover { background: var(--indigo-night); }
+button.submit-btn { background: var(--patina-green); }
+
+/* --- FILE UPLOAD CUSTOM --- */
+input[type="file"] {
+    padding: 8px;
+    font-size: 0.8rem;
+    border: 1px dashed var(--brass-foil);
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 480px) {
+    .reg-container {
+        padding: 20px;
+        border-radius: 25px;
+    }
+}

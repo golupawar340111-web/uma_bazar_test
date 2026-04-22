@@ -1,0 +1,256 @@
+/* --- DREAM LOOM CORE VARIABLES --- */
+:root {
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-white: #F6F1E7;
+    --charcoal: #222222;
+    --brass-foil: rgba(212, 160, 23, 0.35);
+    --soft-blush: #EED5D2;
+    
+    /* Default Mood: Morning */
+    --bg-main: #F6F1E7;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #222222;
+}
+
+/* Mood Variations */
+[data-mood="evening"] { --bg-main: #F0E9DD; --indigo-night: #1F2A66; }
+[data-mood="night"] { --bg-main: #EAE3D8; --indigo-night: #2A325C; }
+
+/* --- GLOBAL STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 1.5s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Subtle Background Pattern (Dream Loom DNA) */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--brass-foil) 1px, transparent 1px), 
+                      linear-gradient(90deg, var(--brass-foil) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+/* --- AUTH CONTAINER --- */
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--indigo-night);
+    margin-bottom: 30px;
+    cursor: pointer;
+    letter-spacing: -1.5px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.auth-logo span { color: var(--earth-clay); }
+
+/* --- AUTH CARD --- */
+.auth-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    width: 100%;
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(34, 34, 34, 0.08);
+    border: 1px solid var(--brass-foil);
+    text-align: center;
+}
+
+.auth-card h2 {
+    color: var(--indigo-night);
+    font-size: 26px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--patina-green);
+    font-size: 14px;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* --- FORM & INPUTS --- */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin: 0 0 8px 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 160, 23, 0.2);
+    background: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--indigo-night);
+    box-shadow: 0 0 0 4px rgba(46, 58, 140, 0.05);
+}
+
+.forgot-link {
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+.forgot-link a {
+    color: var(--earth-clay);
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- BUTTON --- */
+.auth-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--indigo-night);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+    letter-spacing: 0.5px;
+}
+
+.auth-btn:hover {
+    background: var(--earth-clay);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(198, 93, 59, 0.2);
+}
+
+/* --- FOOTER --- */
+.auth-footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-footer a {
+    color: var(--indigo-night);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* --- WHATSAPP HELP --- */
+.wa-help {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--patina-green);
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(58, 106, 89, 0.08);
+    padding: 10px 20px;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.wa-help:hover {
+    background: rgba(58, 106, 89, 0.15);
+}
+
+.wa-help i { color: #25D366; font-size: 18px; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 400px) {
+    .auth-card { padding: 30px 20px; }
+}
+.social-divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+.social-divider::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 0; width: 100%; height: 1px;
+    background: var(--brass-foil);
+    z-index: 1;
+}
+.social-divider span {
+    background: var(--khadi-offwhite);
+    padding: 0 15px;
+    position: relative;
+    z-index: 2;
+    color: var(--patina-green);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.social-auth-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.google-btn:hover { background: #f1f1f1; border-color: #4285F4; }
+.facebook-btn { color: white; background: #1877F2; border: none; }
+.instagram-btn { color: white; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: none; }
+
+.social-btn i { font-size: 18px; }

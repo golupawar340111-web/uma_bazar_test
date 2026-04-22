@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Uma Store</title>
+    <link rel="stylesheet" href="my_orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app-header">
+        <button onclick="window.location.href='index.html'" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h1>My Orders</h1>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" id="btn-all" onclick="filterOrders('all')">All</button>
+        <button class="tab-btn" id="btn-pending" onclick="filterOrders('Pending')">Pending</button>
+        <button class="tab-btn" id="btn-delivered" onclick="filterOrders('Delivered')">Delivered</button>
+    </div>
+
+    <div id="orders-container" class="orders-container">
+        <div class="shimmer" style="text-align: center; padding: 50px; color: #888;">
+            <i class="fas fa-spinner fa-spin"></i> Loading your orders...
+        </div>
+    </div>
+
+    <script src="my_orders.js"></script>
+</body>
+</html>

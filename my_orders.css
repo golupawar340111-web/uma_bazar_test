@@ -1,0 +1,36 @@
+:root {
+    --accepted: #2196F3; --packed: #FF9800; --ready: #9C27B0;
+    --onway: #03A9F4; --delivered: #4CAF50; --bg: #f5f7fa;
+}
+
+body { font-family: sans-serif; background: var(--bg); margin: 0; }
+.app-header { background: #2874f0; color: white; padding: 15px; display: flex; align-items: center; position: sticky; top: 0; }
+.app-header h1 { font-size: 18px; margin-left: 15px; }
+
+.tabs { display: flex; background: white; border-bottom: 1px solid #ddd; }
+.tab-btn { flex: 1; padding: 12px; border: none; background: none; font-weight: bold; cursor: pointer; color: #666; }
+.tab-btn.active { color: #2874f0; border-bottom: 3px solid #2874f0; }
+
+.order-card { background: white; margin: 10px; padding: 15px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.status-pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+
+/* Status Colors */
+.st-accepted { background: #e3f2fd; color: var(--accepted); }
+.st-packed { background: #fff3e0; color: var(--packed); }
+.st-ready { background: #f3e5f5; color: var(--ready); }
+.st-onway { background: #e1f5fe; color: var(--onway); }
+.st-delivered { background: #e8f5e9; color: var(--delivered); }
+
+.track-action-btn { width: 100%; padding: 10px; margin-top: 10px; background: #fb641b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+/* Modal Stepper */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: flex-end; }
+.modal-content { background: white; width: 100%; border-radius: 20px 20px 0 0; padding: 20px; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.step { border-left: 2px solid #ddd; padding: 0 0 20px 20px; position: relative; }
+.step.active { border-left-color: var(--delivered); }
+.step::before { content: ''; position: absolute; left: -7px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #ddd; }
+.step.done::before { background: var(--delivered); }
+
+.partner-box { background: #f9f9f9; padding: 12px; border-radius: 8px; margin-top: 15px; border: 1px solid #eee; }

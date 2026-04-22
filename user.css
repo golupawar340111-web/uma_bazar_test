@@ -1,0 +1,241 @@
+/* --- DREAM LOOM CORE VARIABLES --- */
+:root {
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-white: #F6F1E7;
+    --charcoal: #222222;
+    --brass-foil: rgba(212, 160, 23, 0.35);
+    --soft-blush: #EED5D2;
+    
+    /* Default Mood: Morning */
+    --bg-main: #F6F1E7;
+    --header-bg: linear-gradient(135deg, #2E3A8C, #3A6A59);
+    --card-bg: #FFFFFF;
+    --text-color: #222222;
+}
+
+/* Mood Variations */
+[data-mood="evening"] {
+    --bg-main: #F0E9DD;
+    --header-bg: linear-gradient(135deg, #1F2A66, #A3472B);
+}
+
+[data-mood="night"] {
+    --bg-main: #EAE3D8;
+    --header-bg: linear-gradient(135deg, #1a1a2e, #2A325C);
+    --text-color: #2A325C;
+}
+
+/* --- RESET & GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-color);
+    padding-bottom: 80px; /* Space for bottom nav */
+    transition: background 1s ease;
+}
+
+/* --- PROFILE HEADER --- */
+.profile-header {
+    background: var(--header-bg);
+    padding: 50px 20px 40px;
+    text-align: center;
+    color: #fff;
+    border-radius: 0 0 40px 40px; /* Organic Loom Curve */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Abstract Pattern Overlay */
+.profile-header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
+}
+
+.user-pic {
+    width: 90px;
+    height: 90px;
+    background: var(--khadi-white);
+    color: var(--indigo-night);
+    border-radius: 35% 65% 60% 40% / 45% 45% 55% 55%; /* Seed Bubble Shape */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 15px;
+    border: 3px solid var(--brass-foil);
+    animation: morph 8s ease-in-out infinite;
+}
+
+@keyframes morph {
+    0%, 100% { border-radius: 35% 65% 60% 40% / 45% 45% 55% 55%; }
+    50% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; }
+}
+
+.profile-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.profile-header p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* --- MENU SECTION --- */
+.container {
+    padding: 20px;
+    max-width: 600px;
+    margin: -20px auto 0;
+}
+
+.menu-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(34, 34, 34, 0.06);
+    border: 1px solid var(--brass-foil);
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+    border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:active {
+    background: var(--soft-blush);
+}
+
+.menu-item i:first-child {
+    font-size: 20px;
+    width: 35px;
+    color: var(--indigo-night);
+}
+
+.menu-item .text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.status-badge {
+    background: var(--earth-clay);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 50px;
+    margin-right: 10px;
+}
+
+.arrow {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* Logout Button Special Style */
+.logout-btn {
+    color: var(--earth-clay);
+}
+.logout-btn i {
+    color: var(--earth-clay) !important;
+}
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 400px) {
+    .profile-header { padding: 40px 15px 30px; }
+    .user-pic { width: 75px; height: 75px; font-size: 30px; }
+}
+/* --- Dream Loom Glassmorphism Floating Nav --- */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px; 
+    left: 5%;
+    width: 90%; 
+    height: 65px;
+    background: rgba(26, 26, 26, 0.85); /* Transparent Black */
+    backdrop-filter: blur(12px); /* Glass effect */
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 25px; /* Extra curvy for premium feel */
+    border: 1px solid rgba(255, 153, 51, 0.2); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    z-index: 2000;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth Bounce effect */
+    
+    /* Pehle se chhupa hua */
+    transform: translateY(150%); 
+    opacity: 0;
+}
+
+/* Scroll karne par dikhega */
+.bottom-nav.show-profile-nav {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    flex: 1;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-link i {
+    font-size: 20px;
+    margin-bottom: 2px;
+    color: #888;
+}
+
+/* Purane .bottom-nav ko hata kar ise dalo */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px; 
+    left: 5%;
+    width: 90%; 
+    height: 65px;
+    background: rgba(26, 26, 26, 0.9); /* Thoda dark transparent */
+    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 153, 51, 0.3); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    z-index: 9999; /* Sabse upar */
+    
+    /* Pehle se hi dikhao (No transform, No opacity 0) */
+    transform: translateY(0); 
+    opacity: 1;
+}

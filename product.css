@@ -1,0 +1,234 @@
+/* --- Dream Loom Core Variables --- */
+:root {
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-offwhite: #F6F1E7;
+    --charcoal: #222222;
+    --brass-foil: #D4A017;
+    --soft-blush: #EED5D2;
+    --glass-bg: rgba(246, 241, 231, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--khadi-offwhite);
+    background-image: radial-gradient(circle at 10% 20%, rgba(212, 160, 23, 0.05) 0%, transparent 20%),
+                      radial-gradient(circle at 90% 80%, rgba(46, 58, 140, 0.05) 0%, transparent 20%);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    color: var(--charcoal);
+    line-height: 1.6;
+}
+
+/* --- App Container --- */
+.app-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--khadi-offwhite);
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+/* --- Top Navigation --- */
+.top-nav-icons {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.top-nav-icons button {
+    background: var(--glass-bg);
+    border: 1px solid rgba(212, 160, 23, 0.3); /* Brass Foil 30% */
+    backdrop-filter: blur(10px);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--indigo-night);
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* --- Image Section --- */
+.image-section {
+    position: relative;
+    background: #fff;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    overflow: hidden;
+    padding-top: 20px;
+}
+
+.main-display {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-display img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+}
+
+.thumb-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.thumb-list img {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    padding: 2px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.thumb-list img.active {
+    border-color: var(--earth-clay);
+}
+
+/* --- Content Section --- */
+.content-section {
+    padding: 30px 25px;
+}
+
+.product-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--indigo-night);
+    letter-spacing: -0.5px;
+}
+
+.price-container {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.currency { font-size: 1.2rem; color: var(--earth-clay); font-weight: 600; }
+.amount { font-size: 2.2rem; font-weight: 800; color: var(--earth-clay); }
+
+.discount-tag {
+    background: var(--soft-blush);
+    color: var(--earth-clay);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212, 160, 23, 0.3), transparent);
+    margin: 25px 0;
+}
+
+/* --- Trust Card --- */
+.trust-card {
+    background: white;
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(212, 160, 23, 0.1);
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(34, 34, 34, 0.03);
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.info-row i { color: var(--haldi-glow); font-size: 1.1rem; }
+
+/* --- Bottom Actions (BUY NOW CENTERED) --- */
+.bottom-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(246, 241, 231, 0.9);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    display: flex;
+    justify-content: center; /* Center the button */
+    align-items: center;
+    border-top: 1px solid rgba(212, 160, 23, 0.2);
+    z-index: 1000;
+}
+
+.btn-buy {
+    background: linear-gradient(135deg, var(--indigo-night), #3f4eaf);
+    color: white;
+    border: none;
+    width: 85%; /* Premium width */
+    max-width: 400px;
+    padding: 18px;
+    border-radius: 100px; /* Seed-like blooming shape */
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(46, 58, 140, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-buy:active {
+    transform: scale(0.92);
+    box-shadow: 0 5px 10px rgba(46, 58, 140, 0.2);
+}
+
+/* --- Qty Control --- */
+.qty-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 12px 20px;
+    border-radius: 100px;
+    margin-bottom: 25px;
+}
+
+.qty-stepper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.qty-stepper button {
+    background: var(--khadi-offwhite);
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: var(--indigo-night);
+    cursor: pointer;
+}
+
+#qtyVal { font-weight: 700; font-size: 1.1rem; }

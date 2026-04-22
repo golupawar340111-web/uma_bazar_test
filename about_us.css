@@ -1,0 +1,153 @@
+/* --- DREAM LOOM CORE PALETTE & MOODS --- */
+:root {
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-white: #F6F1E7;
+    --charcoal: #222222;
+    --brass-foil: rgba(212, 160, 23, 0.3);
+    --soft-blush: #EED5D2;
+}
+
+/* Mood: Evening (Default) */
+.mood-evening {
+    background-color: #F0E9DD;
+    color: var(--charcoal);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- HERO SECTION --- */
+.about-hero {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, var(--soft-blush) 0%, transparent 70%);
+}
+
+.bloom-text {
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: -1px;
+    animation: textBloom 2s ease-out;
+}
+
+.bloom-text span {
+    color: var(--indigo-night);
+    font-weight: 700;
+}
+
+.brass-divider {
+    width: 150px;
+    height: 1px;
+    background: var(--brass-foil);
+    margin: 20px auto;
+}
+
+/* --- FLOATING CARDS (KHADI STYLE) --- */
+.floating-card {
+    background: var(--khadi-white);
+    padding: 50px;
+    border-radius: 2px;
+    box-shadow: 0 20px 40px rgba(34, 34, 34, 0.08);
+    margin-top: -100px;
+    border: 1px solid rgba(212, 160, 23, 0.1);
+}
+
+/* --- SEED BUBBLES ANIMATION --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin: 100px 0;
+}
+
+.feature-seed {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 50% 50% 0 50%; /* Seed Shape */
+    text-align: center;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    transform: scale(0.5) translateY(50px);
+    border: 1px solid var(--soft-blush);
+}
+
+.feature-seed.bloomed {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.feature-seed i {
+    font-size: 2rem;
+    color: var(--patina-green);
+    margin-bottom: 15px;
+}
+
+/* --- VISION & MISSION GLASSMORPHISM --- */
+.vision-mission {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 80px;
+}
+
+.glass-box {
+    flex: 1;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border-left: 4px solid var(--earth-clay);
+}
+
+/* --- STATS SECTION --- */
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    background: var(--indigo-night);
+    color: white;
+    padding: 60px;
+    border-radius: 5px;
+}
+
+.stat-item .num {
+    font-size: 3rem;
+    font-weight: 800;
+    display: block;
+    color: var(--haldi-glow);
+}
+
+/* --- EPHEMERAL MOTIFS --- */
+.ephemeral-story-motif {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+    opacity: 0.15;
+    z-index: -1;
+    right: 0;
+    filter: sepia(1) saturate(5) hue-rotate(140deg); /* Patina Green look */
+}
+
+/* Animations */
+@keyframes textBloom {
+    0% { letter-spacing: 10px; opacity: 0; filter: blur(10px); }
+    100% { letter-spacing: -1px; opacity: 1; filter: blur(0); }
+}
+
+@media (max-width: 768px) {
+    .vision-mission { flex-direction: column; }
+    .bloom-text { font-size: 2.5rem; }
+}

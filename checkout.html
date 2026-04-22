@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | UMA BAZAR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<div class="checkout-container">
+    <div class="header">
+        <button onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+        <h2>Checkout</h2>
+    </div>
+
+   <div class="section-card">
+    <h3><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
+    <div class="input-group">
+        <input type="text" id="custName" placeholder="Full Name" required>
+        <input type="number" id="custMobile" placeholder="Mobile Number" required>
+        
+        <select id="villageSelect" onchange="manualVillageSelect()" style="margin-top:10px; display:none; width: 100%; padding: 10px; border-radius: 8px;">
+            <option value="">-- Apna Gaon Chune (Select Village) --</option>
+            <optgroup label="Khirkiya Town (Special Rates)">
+                <option value="Khirkiya" data-dist="2">Khirkiya City</option>
+            </optgroup>
+            <optgroup label="Zone 1 (0-5 km) - ₹30">
+                <option value="Basant Pura" data-dist="4.8">Basant Pura (4.8 km)</option>
+                <option value="Chhipabar" data-dist="4.1">Chhipabar (4.1 km)</option>
+                <option value="Choukdi" data-dist="4.7">Choukdi (4.7 km)</option>
+                <option value="Pokharni" data-dist="4.2">Pokharni (4.2 km)</option>
+                <option value="Somgaon Khurd" data-dist="4.8">Somgaon Khurd (4.8 km)</option>
+            </optgroup>
+            <optgroup label="Zone 2 (5-8 km) - ₹40">
+                <option value="Gambhir Circular" data-dist="6.5">Gambhir Circular (6.5 km)</option>
+                <option value="Kaldhad" data-dist="7.1">Kaldhad (7.1 km)</option>
+                <option value="Kudawa" data-dist="6.3">Kudawa (6.3 km)</option>
+                <option value="Muhal Khurd" data-dist="6.6">Muhal Khurd (6.6 km)</option>
+            </optgroup>
+            <optgroup label="Zone 3 (8-10 km) - ₹45">
+                <option value="Charuwa" data-dist="9.4">Charuwa (9.4 km)</option>
+                <option value="Dhanora" data-dist="9.3">Dhanora (9.3 km)</option>
+                <option value="Garbadi Mal" data-dist="8.4">Garbadi Mal (8.4 km)</option>
+                <option value="Gurawa Ryt" data-dist="8.8">Gurawa Ryt (8.8 km)</option>
+                <option value="Lahadpur Mal" data-dist="8.8">Lahadpur Mal (8.8 km)</option>
+                <option value="Mahatya Khedi" data-dist="9.8">Mahatya Khedi (9.8 km)</option>
+                <option value="Neem Sarai" data-dist="9.1">Neem Sarai (9.1 km)</option>
+                <option value="Padwa" data-dist="8.4">Padwa (8.4 km)</option>
+            </optgroup>
+            <optgroup label="Zone 4 (10-12 km) - ₹50">
+                <option value="Barmlay" data-dist="11.9">Barmlay (11.9 km)</option>
+                <option value="Haripura" data-dist="11.4">Haripura (11.4 km)</option>
+                <option value="Jhirniya" data-dist="10.4">Jhirniya (10.4 km)</option>
+                <option value="Killod" data-dist="10.9">Killod (10.9 km)</option>
+                <option value="Kundiya Mal" data-dist="11.5">Kundiya Mal (11.5 km)</option>
+                <option value="Minawa Mal" data-dist="10.7">Minawa Mal (10.7 km)</option>
+                <option value="Muhal Kalan" data-dist="11">Muhal Kalan (11 km)</option>
+                <option value="Naganwan Mal" data-dist="11.6">Naganwan Mal (11.6 km)</option>
+                <option value="Pahat Kalan" data-dist="10.8">Pahat Kalan (10.8 km)</option>
+                <option value="Sarangpur" data-dist="10">Sarangpur (10 km)</option>
+            </optgroup>
+            <optgroup label="Zone 5 (12-16 km) - ₹70">
+                <option value="Badgaon Mal" data-dist="15.5">Badgaon Mal (15.5 km)</option>
+                <option value="Baliyapura Kuksi" data-dist="15">Baliyapura Kuksi (15 km)</option>
+                <option value="Billod" data-dist="13.8">Billod (13.8 km)</option>
+                <option value="Devpur" data-dist="15">Devpur (15 km)</option>
+                <option value="Dhanwada" data-dist="12.2">Dhanwada (12.2 km)</option>
+                <option value="Dholgaon Kalan" data-dist="14">Dholgaon Kalan (14 km)</option>
+                <option value="Jhingadhadh" data-dist="12.6">Jhingadhadh (12.6 km)</option>
+                <option value="Nagwansar" data-dist="13">Nagwansar (13 km)</option>
+                <option value="Semrud Ryt" data-dist="12.3">Semrud Ryt (12.3 km)</option>
+            </optgroup>
+            <optgroup label="Zone 6 (16-20 km) - ₹90">
+                <option value="Ambakhal" data-dist="16">Ambakhal (16 km)</option>
+                <option value="Dhanwani Mafi" data-dist="18.7">Dhanwani Mafi (18.7 km)</option>
+                <option value="Dholgaon Khurd" data-dist="16.9">Dholgaon Khurd (16.9 km)</option>
+                <option value="Jaitapur" data-dist="17.6">Jaitapur (17.6 km)</option>
+                <option value="Jhanjhri" data-dist="16">Jhanjhri (16 km)</option>
+                <option value="Jhagriya Mal" data-dist="17">Jhagriya Mal (17 km)</option>
+                <option value="Junapani Mal" data-dist="18.8">Junapani Mal (18.8 km)</option>
+                <option value="Malood" data-dist="19">Malood (19 km)</option>
+                <option value="Patakhali" data-dist="16.8">Patakhali (16.8 km)</option>
+            </optgroup>
+            <optgroup label="Zone 7 (20+ km) - ₹120">
+                <option value="Pachatalai" data-dist="21">Pachatalai (21+ km)</option>
+            </optgroup>
+        </select>
+
+        <textarea id="custAddress" placeholder="Full Address / House No." rows="2"></textarea>
+        <input type="hidden" id="distanceKm"> 
+        <p id="locationStatus" style="font-size: 12px; color: #C65D3B; margin-top: 5px; font-weight: bold;"></p>
+    </div>
+</div>
+    <div class="section-card">
+        <h3><i class="fas fa-shopping-basket"></i> order Summary</h3>
+        <div id="orderItems" class="order-preview">
+            </div>
+    </div>
+
+   <div class="section-card price-breakdown">
+    <h3><i class="fas fa-file-invoice-dollar"></i> Price Details</h3>
+    <div class="price-row"><span>Items Total</span><span id="itemsTotal">₹0</span></div>
+    <div class="price-row"><span>Delivery Charge</span><span id="deliveryCharge">₹0</span></div>
+    <div class="price-row"><span>Portal Fee</span><span id="portalFee">₹5</span></div>
+    
+    <div id="totalSavingsAmount" style="font-size: 14px; margin: 10px 0; text-align: center; border-top: 1px dashed #ddd; padding-top: 10px;"></div>
+    
+    <hr>
+    <div class="price-row total"><span>Total Payable</span><span id="finalTotal">₹0</span></div>
+</div>
+    <div class="section-card">
+        <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+        <label class="pay-option">
+            <input type="radio" name="payment" value="COD" checked onchange="toggleQR(false)">
+            <span>Cash on Delivery (COD)</span>
+        </label>
+        <label class="pay-option">
+            <input type="radio" name="payment" value="UPI" onchange="toggleQR(true)">
+            <span>Pay via UPI (PhonePe/GPay)</span>
+        </label>
+        
+        <div id="qrSection" class="qr-container" style="display:none;">
+            <p>Scan to Pay</p>
+            <img src="YOUR_QR_CODE_HERE.png" alt="Payment QR">
+            <input type="text" id="utr" placeholder="Enter Transaction ID / UTR">
+        </div>
+    </div>
+
+    <button class="place-order-btn" onclick="processorder()">Place order</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="checkout.js"></script>
+</body>
+</html>

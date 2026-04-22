@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | UMA BAZAR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --primary: #4361ee; --bg: #f8f9fa; --text: #1d3557; --success: #059669; }
+        body { background: var(--bg); font-family: 'Segoe UI', sans-serif; margin: 0; color: var(--text); }
+        
+        .header { background: white; padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; }
+        .header i { font-size: 1.2rem; margin-right: 15px; cursor: pointer; color: var(--text); }
+        .header h2 { margin: 0; font-size: 1.1rem; flex-grow: 1; }
+        .wish-count { background: #e63946; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+
+        .wish-item { background: white; border-radius: 12px; padding: 12px; display: flex; gap: 12px; margin-bottom: 12px; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        
+        .product-img { width: 90px; height: 90px; border-radius: 8px; object-fit: contain; background: #fff; border: 1px solid #f0f0f0; }
+        
+        .item-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .item-name { font-weight: bold; font-size: 1rem; margin-bottom: 4px; color: #212121; }
+        .item-price { color: var(--success); font-weight: 700; font-size: 1.1rem; }
+        
+        .item-actions { display: flex; gap: 10px; margin-top: 10px; }
+        
+        /* Updated Buy Now Button Style */
+        .btn-buy-now { background: var(--success); color: white; border: none; padding: 8px 15px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: 600; transition: 0.3s; }
+        .btn-buy-now:hover { background: #047857; }
+
+        .btn-remove { color: #ccc; border: none; background: none; font-size: 1.2rem; cursor: pointer; position: absolute; top: 10px; right: 10px; transition: 0.3s; }
+        .btn-remove:hover { color: #e63946; }
+
+        .empty-wishlist { text-align: center; padding: 80px 20px; }
+        .empty-wishlist i { font-size: 4rem; color: #dfe6e9; margin-bottom: 15px; }
+        .btn-shop-now { display: inline-block; margin-top: 15px; background: var(--primary); color: white; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <i class="fa fa-arrow-left" onclick="window.location.href='index.html'"></i>
+    <h2>Meri Pasand ❤️</h2>
+    <span class="wish-count" id="wishCount">0</span>
+</div>
+
+<div class="container">
+    <div id="wishlistItemsContainer"></div>
+
+    <div class="empty-wishlist" id="emptyMsg" style="display: none;">
+        <i class="fa fa-heart"></i>
+        <p>Wishlist khali hai!<br>Apne pasandida items yahan save karein.</p>
+        <a href="index.html" class="btn-shop-now">Shopping Karein</a>
+    </div>
+</div>
+
+<script>
+    // 1. Wishlist Load karke Render karna
+    function renderWishlist() {
+        const container = document.getElementById('wishlistItemsContainer');
+        const countBadge = document.getElementById('wishCount');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        // LocalStorage se data lena
+        let wishlist = JSON.parse(localStorage.getItem('umaWishlist')) || [];
+        
+        countBadge.innerText = wishlist.length;
+
+        if (wishlist.length === 0) {
+            container.innerHTML = '';
+            emptyMsg.style.display = 'block';
+            return;
+        }
+
+        emptyMsg.style.display = 'none';
+        container.innerHTML = wishlist.map(item => `
+            <div class="wish-item">
+                <img src="${item.imageUrl_front}" class="product-img" onerror="this.src='placeholder.jpg'">
+                <div class="item-info">
+                    <span class="item-name">${item.product_name}</span>
+                    <span class="item-price">₹${item.price}</span>
+                    <div class="item-actions">
+                        <!-- Buy Now Button replaces Add to Cart -->
+                        <button class="btn-buy-now" onclick="buyNow('${item.id}')">
+                            <i class="fa fa-bolt"></i> Buy Now
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-remove" onclick="removeItem('${item.id}')">
+                    <i class="fa fa-trash-alt"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    // 2. Item remove karna
+    function removeItem(id) {
+        let wishlist = JSON.parse(localStorage.getItem('umaWishlist')) || [];
+        wishlist = wishlist.filter(item => item.id != id);
+        localStorage.setItem('umaWishlist', JSON.stringify(wishlist));
+        renderWishlist(); // UI Refresh
+    }
+
+    // 3. Buy Now Logic: Save current product and go to checkout
+    function buyNow(id) {
+        let wishlist = JSON.parse(localStorage.getItem('umaWishlist')) || [];
+        const product = wishlist.find(item => item.id == id);
+        
+        if(product) {
+            // Checkout page ke liye single product data set karna
+            localStorage.setItem('checkoutProduct', JSON.stringify(product));
+            
+            // Redirect to Checkout page
+            window.location.href = 'checkout.html';
+        } else {
+            alert("Product details nahi mili!");
+        }
+    }
+
+    // Page load par render karo
+    window.onload = renderWishlist;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | UmaBazar - Dream Loom Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about_us.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="mood-evening"> <div class="dynamic-bg" id="bg-pattern"></div>
+
+    <section class="about-hero">
+        <div class="hero-content">
+            <h1 class="bloom-text">About <span>UmaBazar</span></h1>
+            <p class="tagline">Right Price, Local Pride</p>
+            <div class="brass-divider"></div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="info-section bloom-on-scroll">
+            <div class="floating-card">
+                <h2>Who We Are</h2>
+                <p>UmaBazar is a <strong>hyper-local e-commerce platform</strong> that connects customers with trusted local vendors, manufacturers, and wholesalers. Our goal is simple — to deliver quality products from local markets directly to your home quickly, affordably, and reliably.</p>
+                <p>We are building a digital marketplace where local businesses grow and customers get fresh, genuine products without long waiting times.</p>
+            </div>
+        </section>
+
+        <section class="features-grid">
+            <div class="feature-seed">
+                <i class="fas fa-check-circle"></i>
+                <h3>Verified Products</h3>
+                <p>Every product is quality-checked before delivery.</p>
+            </div>
+            <div class="feature-seed">
+                <i class="fas fa-bolt"></i>
+                <h3>Fast Delivery</h3>
+                <p>Smart logistics for lightning-fast city delivery.</p>
+            </div>
+            <div class="feature-seed">
+                <i class="fas fa-tags"></i>
+                <h3>Fair Pricing</h3>
+                <p>Direct vendor connect to remove middlemen costs.</p>
+            </div>
+            <div class="feature-seed">
+                <i class="fas fa-th-large"></i>
+                <h3>Wide Categories</h3>
+                <p>From daily needs to special finds, all in one place.</p>
+            </div>
+        </section>
+
+        <section class="vision-mission">
+            <div class="glass-box mission">
+                <h3>Our Mission</h3>
+                <p>To empower local businesses by bringing them online and provide fast, affordable delivery to every household.</p>
+            </div>
+            <div class="glass-box vision">
+                <h3>Our Vision</h3>
+                <p>To become India’s most trusted hyper-local marketplace where customers feel connected to their local shops.</p>
+            </div>
+        </section>
+
+        <section class="stats-container">
+            <div class="stat-item">
+                <span class="num">5000+</span>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-item">
+                <span class="num">100+</span>
+                <p>Local Vendors</p>
+            </div>
+            <div class="stat-item">
+                <span class="num">2 Hr</span>
+                <p>Avg Delivery</p>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="story-content">
+                <h2>Our Story</h2>
+                <p>UmaBazar started in <strong>2026</strong> with a simple idea — why wait for days when your city already has everything you need? We built a platform that connects local shops to customers digitally, making shopping faster, easier, and more reliable.</p>
+                <div class="ephemeral-story-motif"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('bloomed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.bloom-on-scroll, .feature-seed').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>

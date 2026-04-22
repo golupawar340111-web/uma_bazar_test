@@ -1,0 +1,252 @@
+/* --- DREAM LOOM CORE VARIABLES --- */
+:root {
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-white: #F6F1E7;
+    --khadi-offwhite: #F0E9DD; /* Added for divider span */
+    --charcoal: #222222;
+    --brass-foil: rgba(212, 160, 23, 0.4);
+    --soft-blush: #EED5D2;
+    
+    /* Default Mood: Morning */
+    --bg-main: #F6F1E7;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --input-bg: #FFFFFF;
+}
+
+/* --- GLOBAL STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%; /* Fix: ensures background covers everything */
+}
+
+body {
+    background-color: var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 1s ease;
+    padding: 40px 15px; /* Added spacing for top and bottom */
+}
+
+/* AI-Generated Pattern Background Effect - FIXED POSITION */
+body::before {
+    content: "";
+    position: fixed; /* Fix: Background pattern won't move on scroll */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: radial-gradient(var(--brass-foil) 0.5px, transparent 0.5px);
+    background-size: 30px 30px;
+    transform: rotate(15deg);
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* --- AUTH CARD --- */
+.auth-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(34, 34, 34, 0.1);
+    border: 1px solid var(--brass-foil);
+    position: relative;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-card h2 {
+    color: var(--indigo-night);
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--earth-clay);
+    font-size: 14px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* --- INPUT GROUPS --- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    margin-left: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 160, 23, 0.2);
+    background: var(--input-bg);
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--indigo-night);
+    box-shadow: 0 0 0 4px rgba(46, 58, 140, 0.05);
+}
+
+.mobile-input {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid rgba(212, 160, 23, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mobile-input span {
+    padding: 0 15px;
+    background: var(--khadi-white);
+    color: var(--charcoal);
+    font-weight: bold;
+    border-right: 1px solid rgba(212, 160, 23, 0.2);
+}
+
+.mobile-input input {
+    border: none;
+    padding: 14px;
+}
+
+/* --- BUTTONS --- */
+.auth-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--indigo-night);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    background: var(--earth-clay);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(198, 93, 59, 0.2);
+}
+
+/* --- SOCIAL AUTH --- */
+.social-divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+}
+
+.social-divider::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 0; width: 100%; height: 1px;
+    background: var(--brass-foil);
+    z-index: 1;
+}
+
+.social-divider span {
+    background: var(--bg-main); /* Match with body bg */
+    padding: 0 15px;
+    position: relative;
+    z-index: 2;
+    color: var(--patina-green);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.social-auth-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.social-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.google-btn:hover { background: #f9f9f9; border-color: #4285F4; }
+.facebook-btn { color: white; background: #1877F2; border: none; }
+.instagram-btn { color: white; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: none; }
+
+/* --- FOOTER --- */
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-footer a {
+    color: var(--indigo-night);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- MOBILE RESPONSIVENESS (Optimized) --- */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start; /* Better for long forms on mobile */
+        padding: 40px 15px;
+    }
+
+    .auth-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    h2 { font-size: 24px; }
+
+    .input-group input {
+        font-size: 16px; /* Prevents iOS auto-zoom */
+    }
+}

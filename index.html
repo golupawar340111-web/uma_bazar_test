@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aapki Dukaan | Fast Local Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="contact"><i class="fas fa-phone"></i> +91 9201380750</div>
+        <div class="seller-link" onclick="window.location.href='sellerregistration.html'" style="cursor:pointer; background: #ffbe0b; color: #000; padding: 2px 10px; border-radius: 4px; font-weight: bold; font-size: 12px;">
+            <i class="fas fa-store"></i> Become a Seller
+        </div>
+        <div class="promo">FAST LOCAL DELIVERY!</div>
+        <div class="wa-top"><i class="fab fa-whatsapp"></i></div>
+    </div>
+
+    <header>
+      <div class="logo" onclick="window.location.href='index.html'">
+    <img src="assets/logo.png" id="mainLogo">
+</div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search products (e.g. Health, Milk)..." onkeyup="searchProduct()">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="header-icons" id="authSection"></div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Aapka Bazaar, <span> Aapke Ghar</span></h1>
+            <p>अपने एरिया की सबसे बेहतर दुकान अब आपके फोन पर.</p>
+            <button class="shop-now" onclick="document.getElementById('shop').scrollIntoView()">Shop Now <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="cat-card" onclick="filterCategory('Health')"><i class="fas fa-heartbeat"></i><p>Health</p></div>
+        <div class="cat-card" onclick="filterCategory('Daily')"><i class="fas fa-shopping-basket"></i><p>Daily Use</p></div>
+        <div class="cat-card" onclick="filterCategory('Agriculture')"><i class="fas fa-seedling"></i><p>Farming</p></div>
+        <div class="cat-card" onclick="filterCategory('Education')"><i class="fas fa-book"></i><p>Education</p></div>
+        <div class="cat-card" onclick="filterCategory('Fashion')"><i class="fas fa-tshirt"></i><p>Fashion</p></div>
+        <div class="cat-card" onclick="filterCategory('Mobile')"><i class="fas fa-mobile-alt"></i><p>Mobiles</p></div>
+        <div class="cat-card" onclick="filterCategory('Fitness')"><i class="fas fa-dumbbell"></i><p>Fitness</p></div>
+        <div class="cat-card" onclick="filterCategory('Automobile')"><i class="fas fa-car"></i><p>Automobile</p></div>
+        <div class="cat-card" onclick="filterCategory('Dairy')"><i class="fas fa-cheese"></i><p>Dairy</p></div>
+        <div class="cat-card" onclick="filterCategory('Grocery')"><i class="fas fa-apple-alt"></i><p>Grocery</p></div>
+        <div class="cat-card" onclick="filterCategory('Stationery')"><i class="fas fa-pen"></i><p>Stationery</p></div>
+
+
+    </section>
+    <main id="shop">
+    <h2 class="section-title">Trending Products</h2>
+    <div class="product-grid" id="productGrid"></div>
+</main>
+
+<section id="recommendations" style="display:none; margin-top: 40px;">
+    <h2 class="section-title">Recommended For You ✨</h2>
+    <div class="product-grid" id="recommendedGrid"></div>
+</section>
+   <!-- Side Cart Drawer -->
+<div id="sideCart" class="side-cart">
+    <!-- 1. Header -->
+    <div class="cart-header">
+        <h3>My Shopping Cart <span id="cart-count-header">(0)</span></h3>
+        <i class="fas fa-times close-cart" onclick="toggleCart()"></i>
+    </div>
+
+    <!-- 2. Free Delivery Progress Bar -->
+    <div class="delivery-promo">
+        <p id="progress-text">Add ₹500 more for <b>FREE Delivery</b></p>
+        <div class="progress-container">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- 3. Cart Items List (Dynamic) -->
+    <div id="cartItems" class="cart-items-body">
+        <!-- JS se items yahan aayenge -->
+        <div class="empty-msg">Tera Cart khali hai bhai! 🛒</div>
+    </div>
+
+    <!-- 4. Price Summary & Checkout Section -->
+    <div class="cart-footer">
+        <div class="coupon-section">
+            <input type="text" id="couponInput" placeholder="Enter Coupon Code">
+            <button onclick="applyCoupon()">Apply</button>
+        </div>
+
+        <div class="price-summary">
+            <div class="price-line"><span>Subtotal:</span> <span id="subtotal">₹0</span></div>
+            <div class="price-line"><span>Discount:</span> <span id="discount" style="color: green;">-₹0</span></div>
+            <div class="price-line"><span>Delivery:</span> <span id="delivery">₹40</span></div>
+            <div class="price-line total-line"><span>Grand Total:</span> <b id="grand-total">₹0</b></div>
+        </div>
+
+        <div class="cart-buttons">
+            <button class="btn-clear" onclick="clearFullCart()">Clear Cart</button>
+            <button class="btn-checkout" onclick="window.location.href='checkout.html'">Checkout Now</button>
+        </div>
+    </div>
+</div>
+    <a href="https://wa.me/919201380750" class="floating-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i> Chat with Us
+    </a>
+
+    
+    
+    <footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3 class="footer-logo">UMA<span>BAZAR</span></h3>
+            <p class="store-about">Aapka apna local marketplace. Best quality products, fastest delivery, aur bharosa hamesha.</p>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> Khirkiya, Madhya Pradesh</p>
+                <p><i class="fas fa-envelope"></i>supportumabazar@gmail.com</p>
+                <p><i class="fas fa-phone-alt"></i> +91 9201380750</p>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#shop">Shop Products</a></li>
+                <li><a href="#">All Categories</a></li>
+                <li><a href="about_us.html">About Us</a></li>
+                
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Customer Support</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="user.html">My Account</a></li>
+                <li><a href="#">Help Center</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Legal Policy</h4>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Return & Refund</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Cancellation</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Join Our Newsletter</h4>
+            <div class="newsletter">
+                <input type="email" placeholder="Your Email">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/919201380750"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="trust-badge">
+                <p><i class="fas fa-shield-alt"></i> 100% Secure Payment</p>
+                <img src="https://i.imgur.com/7vYjXmO.png" alt="Payments" style="width: 100%; max-width: 200px; margin-top: 10px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="bottom-content">
+            <p>© 2026 <strong>UmaBazar</strong>. All rights reserved.</p>
+            <p class="small-text">Prices are subject to change without notice. By using this site, you agree to our Terms & Privacy Policy.</p>
+            <p class="gst-text">GSTIN: (Available on request)</p>
+        </div>
+    </div>
+   
+
+</footer>
+ <script src="script.js"></script>
+</body>
+</html>

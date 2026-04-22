@@ -1,0 +1,824 @@
+/* --- DREAM LOOM CORE VARIABLES --- */
+:root {
+    /* Base Palette */
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-white: #F6F1E7;
+    --charcoal: #222222;
+    --brass-foil: rgba(212, 160, 23, 0.4);
+    --soft-blush: #EED5D2;
+    
+    /* Dynamic Moods (Default Morning) */
+    --bg-main: #F6F1E7;
+    --card-bg: #FFFFFF;
+    --text-main: #222222;
+    --accent: #D4A017;
+}
+
+/* Mood Selection via JS attributes */
+[data-mood="evening"] {
+    --bg-main: #F0E9DD;
+    --earth-clay: #A3472B;
+    --indigo-night: #1F2A66;
+}
+
+[data-mood="night"] {
+    --bg-main: #EAE3D8;
+    --text-main: #2A325C;
+    --indigo-night: #2A325C;
+}
+
+/* --- RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 1.2s ease;
+}
+
+/* --- TOP BAR --- */
+.top-bar {
+    background: var(--charcoal);
+    color: var(--khadi-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    font-size: 13px;
+    border-bottom: 1px solid var(--brass-foil);
+}
+
+.seller-link:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+/* --- HEADER --- */
+header {
+    background: rgba(246, 241, 231, 0.9);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--brass-foil);
+}
+
+#mainLogo {
+    width: 70px;            /* Size badha di hai */
+    height: 70px;           /* Height bhi 80px rakho taaki gol rahe */
+    border-radius: 50%;     /* Perfect Circle */
+    object-fit: cover;      /* Image kheechegi nahi, fit ho jayegi */
+   
+    display: block;
+    margin: 0 auto;         /* Center mein rakhne ke liye */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Thodi gehri shadow */
+    background-color: #fff; /* Agar logo transparent hai toh piche white dikhega */
+}
+.logo {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+.search-box {
+    display: flex;
+    flex: 0.5;
+    background: #fff;
+    border-radius: 30px;
+    padding: 5px 15px;
+    border: 1px solid var(--brass-foil);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    color: var(--indigo-night);
+    cursor: pointer;
+}
+
+.header-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--indigo-night);
+}
+
+.icon-item i { font-size: 18px; margin-bottom: 2px; }
+
+.cart-btn { position: relative; }
+#cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--earth-clay);
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 60vh;
+    background: linear-gradient(135deg, rgba(233, 180, 76, 0.1), rgba(198, 93, 59, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 10%;
+    border-bottom: 1px solid var(--brass-foil);
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    color: var(--indigo-night);
+    margin-bottom: 15px;
+}
+
+.hero-text h1 span { color: var(--earth-clay); }
+
+.shop-now {
+    background: var(--charcoal);
+    color: #fff;
+    border: none;
+    padding: 15px 35px;
+    font-size: 16px;
+    border-radius: 50px;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: 0.4s;
+    border: 1px solid var(--accent);
+}
+
+.shop-now:hover {
+    background: var(--indigo-night);
+    box-shadow: 0 10px 20px var(--brass-foil);
+}
+
+/* --- CATEGORIES (Seed Bubbles) --- */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 50px 5%;
+    flex-wrap: wrap;
+}
+
+.cat-card {
+    background: var(--khadi-white);
+    border: 1px solid var(--brass-foil);
+    width: 110px;
+    height: 110px;
+    border-radius: 50% 50% 40% 60%; /* Organic Seed Shape */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cat-card:hover {
+    transform: scale(1.1) rotate(5deg);
+    background: var(--haldi-glow);
+    border-radius: 50%;
+}
+
+.cat-card i { font-size: 26px; color: var(--indigo-night); margin-bottom: 8px; }
+
+/* --- PRODUCT GRID & CARDS (Floating) --- */
+.section-title {
+    text-align: center;
+    margin: 40px 0;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--indigo-night);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 0 5% 50px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(34, 34, 34, 0.05);
+    transition: 0.4s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--brass-foil);
+    box-shadow: 0 20px 40px rgba(34, 34, 34, 0.1);
+}
+
+/* --- PRODUCT CARD GLOBAL FIX --- */
+.product-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(34, 34, 34, 0.05);
+    transition: 0.4s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+    
+    /* Isse saare cards verticaly ek barabar stretch honge */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; 
+}
+
+.product-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--brass-foil);
+    box-shadow: 0 20px 40px rgba(34, 34, 34, 0.1);
+}
+
+/* --- IMAGE SECTION --- */
+.product-card img {
+    width: 100%;
+    height: 200px; /* Standard Height */
+    object-fit: contain; /* Image kategi nahi, frame mein fit hogi */
+    background-color: #f9f9f9; 
+    border-radius: 15px;
+    margin-bottom: 15px;
+    display: block;
+    transition: 0.3s;
+}
+
+.product-card:hover img {
+    transform: scale(1.02);
+}
+
+/* --- DETAILS SECTION (Title Fix) --- */
+.p-details {
+    flex-grow: 1; /* Details waala hissa bachi hui jagah lega */
+    display: flex;
+    flex-direction: column;
+}
+
+.p-details h3 { 
+    font-size: 15px; /* Thoda optimize kiya */
+    margin-bottom: 8px; 
+    color: var(--charcoal); 
+    
+    /* TITLE HEIGHT FIX: Isse 1 line aur 3 line wale cards barabar ho jayenge */
+    height: 40px; 
+    line-height: 20px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Max 2 lines dikhayega, fir ... laga dega */
+    -webkit-box-orient: vertical;
+}
+
+/* --- PRICE SECTION --- */
+.price-box {
+    margin-top: auto; /* Price hamesha niche chipka rahega */
+    padding: 5px 0;
+}
+
+.p-price { 
+    color: var(--earth-clay); 
+    font-weight: bold; 
+    font-size: 18px; 
+}
+
+.p-mrp {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+/* --- BUTTON SECTION --- */
+.add-to-cart-btn {
+    width: 100%;
+    background: var(--patina-green);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.add-to-cart-btn:hover { 
+    background: var(--indigo-night); 
+}
+.add-to-cart-btn:hover { background: var(--indigo-night); }
+
+/* --- SIDE CART --- */
+.side-cart {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    z-index: 2000;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-cart.active { right: 0; }
+
+.cart-header {
+    padding: 20px;
+    background: var(--indigo-night);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cart-header span { cursor: pointer; font-size: 24px; }
+
+#cartItems { flex: 1; overflow-y: auto; padding: 20px; }
+
+.cart-footer { padding: 20px; border-top: 1px solid #eee; }
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--earth-clay);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+/* --- FLOATING WHATSAPP --- */
+.floating-wa {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25D366;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; }
+    .search-box { width: 100%; order: 3; }
+    .hero-text h1 { font-size: 32px; }
+    .side-cart { width: 100%; right: -100%; }
+}
+/* --- FOOTER STYLING --- */
+.main-footer {
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 60px 0 20px;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.footer-col h4 {
+    color: #4361ee;
+    font-size: 18px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 2px;
+    background: #4361ee;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.footer-logo span { color: #4361ee; }
+
+.store-about {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col ul li { margin-bottom: 12px; }
+
+.footer-col ul li a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #4361ee;
+    padding-left: 5px;
+}
+
+.newsletter {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.newsletter input {
+    padding: 10px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    width: 100%;
+}
+
+.newsletter button {
+    background: #4361ee;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background: #333;
+    color: white;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #4361ee;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    margin-top: 50px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.bottom-content p {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.small-text { font-size: 12px !important; }
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* --- Side Cart Main Container --- */
+.side-cart {
+    position: fixed;
+    top: 0;
+    right: -420px; /* Shuruat mein screen se bahar */
+    width: 400px;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Jab cart open ho (JavaScript se 'active' class add hogi) */
+.side-cart.active {
+    right: 0;
+}
+
+/* --- 1. Header Section --- */
+.cart-header {
+    padding: 20px;
+    background: #1a1a1a; /* Dark Theme Header */
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+#cart-count-header {
+    color: #FF9933; /* Saffron color for count */
+    margin-left: 5px;
+}
+
+.close-cart {
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.close-cart:hover {
+    color: #FF9933;
+    transform: rotate(90deg);
+}
+
+/* --- 2. Free Delivery Progress Bar --- */
+.delivery-promo {
+    padding: 15px 20px;
+    background: #fff8f0;
+    border-bottom: 1px solid #ffe8d1;
+}
+
+#progress-text {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    color: #444;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%; /* JS se update hoga */
+    background: linear-gradient(90deg, #FF9933, #ff6600);
+    transition: width 0.6s ease;
+}
+
+/* --- 3. Cart Items Body --- */
+.cart-items-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #fafafa;
+}
+
+.empty-msg {
+    text-align: center;
+    margin-top: 50px;
+    color: #888;
+    font-style: italic;
+}
+
+/* Individual Item Card */
+.cart-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    gap: 15px;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item h4 {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    color: #222;
+}
+
+.cart-item p {
+    margin: 0;
+    font-weight: 600;
+    color: #FF9933;
+}
+
+/* --- 4. Footer Section --- */
+.cart-footer {
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+}
+
+/* Coupon Box */
+.coupon-section {
+    display: flex;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.coupon-section input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+.coupon-section button {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 0 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Summary Lines */
+.price-summary {
+    margin-bottom: 20px;
+}
+
+.price-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #555;
+}
+
+.total-line {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px dashed #eee;
+    font-size: 18px;
+    color: #000;
+}
+
+#grand-total {
+    color: #000;
+    font-size: 22px;
+}
+
+/* Action Buttons */
+.cart-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-checkout {
+    flex: 2;
+    background: #FF9933;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-checkout:hover {
+    background: #e68a2e;
+    box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
+}
+
+.btn-clear {
+    flex: 1;
+    background: #f1f1f1;
+    color: #666;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-clear:hover {
+    background: #e5e5e5;
+}
+
+/* Custom Scrollbar for Cart Items */
+.cart-items-body::-webkit-scrollbar {
+    width: 5px;
+}
+.cart-items-body::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+/* Bottom Navigation Base Style */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px; /* Thoda upar taaki floating dikhe */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.75); /* Semi-transparent white */
+    backdrop-filter: blur(15px); /* Background Blur Effect */
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 10px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+    transition: transform 0.4s ease, opacity 0.4s ease; /* Smooth Animation */
+}
+
+/* Hide Class: Scroll niche karne par ye active hogi */
+.bottom-nav.hidden {
+    transform: translate(-50%, 120%); /* Screen se niche chala jayega */
+    opacity: 0;
+}
+
+/* Navigation Links */
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #666;
+    font-size: 11px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link i {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.nav-link.active {
+    color: #FF9933; /* Dream Loom Saffron Color */
+}
+
+.nav-link:hover {
+    color: #000;
+}

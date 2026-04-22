@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    
+    <link rel="stylesheet" href="seller_dashboard.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" style="display: none;">
+
+<label for="nav-toggle" class="mobile-menu-btn">
+    <i class="fas fa-bars"></i>
+</label>
+    <nav class="sidebar" id="sidebar">
+        <div class="logo">
+            <h2>UMA BAZAR</h2>
+            <p>Seller Panel</p>
+        </div>
+        <ul>
+            <li class="active"><i class="fas fa-th-large"></i> Dashboard</li>
+            <li onclick="window.location.href='saller_dashboard/seller_orders.html'"><i class="fas fa-shopping-basket"></i> Orders</li>
+            <li onclick="window.location.href='saller_dashboard/seller_product.html'"><i class="fas fa-box"></i> Products</li>
+            <li onclick="window.location.href='saller_dashboard/sales_report.html'"><i class="fas fa-chart-line"></i> Sales Report</li>
+            <li onclick="window.location.href='saller_dashboard/payouts.html'"><i class="fas fa-wallet"></i> Payouts</li>
+            
+        </ul>
+        <div class="logout">
+            <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+<main class="main-content">
+    <!-- Vyapaar Showroom Header (YouTube Style) -->
+    <section class="showroom-header">
+        <div class="banner-box">
+            <img id="shopBanner" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070" alt="Banner">
+            <div class="banner-overlay"></div>
+            <button class="edit-banner-btn" onclick="triggerBannerUpload()"><i class="fas fa-camera"></i></button>
+        </div>
+
+        <div class="branding-container">
+            <div class="brand-main">
+                <div class="brand-logo-wrap">
+                    <img id="shopLogo" src="https://cdn-icons-png.flaticon.com/512/606/606363.png" alt="Shop">
+                </div>
+                <div class="brand-text-details">
+                    <h1 id="shopNameDisplay">Uma Premium <i class="fas fa-check-circle verified-icon"></i></h1>
+                    <p class="tagline">Bharat ka Vishwas, Aapki Apni Dukaan</p>
+                    <div class="brand-stats">
+    <span><b id="customerCount">1.2K</b> Trust Score</span>
+    <span><b id="trustScore">4.9</b> Rating </span>
+    <button class="btn-edit-profile-trigger" onclick="toggleEditModal(true)">
+        <i class="fas fa-user-cog"></i> Edit Profile
+    </button>
+</div>
+                </div>
+            </div>
+
+            <div class="brand-actions">
+                <button class="btn-direct-chat" onclick="contactSupport()">
+                    <i class="fab fa-whatsapp"></i> Contact
+                </button>
+                <button class="btn-wholesale-trigger" onclick="toggleWholesaleModal(true)">
+                    <i class="fas fa-boxes"></i>Wholesale
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="showroom-nav">
+        <button class="nav-btn active" onclick="filterView('all')">All Products</button>
+       
+    </nav>
+
+    <!-- Inventory Display -->
+    <section class="inventory-section">
+        <div class="dynamic-masonry" id="productGridDisplay">
+            <!-- Products will load here from Supabase -->
+        </div>
+    </section>
+    
+
+    <!-- Wholesale Inquiry Modal -->
+    <div id="wholesaleModal" class="custom-modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-shuttle-van"></i> Thok Bhav Inquiry</h3>
+                <span class="close-btn" onclick="toggleWholesaleModal(false)">&times;</span>
+            </div>
+            <form id="wholesaleInquiryForm">
+                <div class="input-group">
+                    <label>Product ka Naam</label>
+                    <input type="text" id="wProduct" placeholder="Kya mangwana hai?" required>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Quantity</label>
+                        <input type="number" id="wQty" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Unit</label>
+                        <select id="wUnit">
+                            <option>Kilogram (KG)</option>
+                            <option>Pieces (Pcs)</option>
+                            <option>Box</option>
+                        </select>
+                    </div>
+                </div>  
+                <div class="input-group">
+                    <label>Sandesh (Message)</label>
+                    <textarea id="wMsg" rows="3" placeholder="Rate ya delivery ke baare mein likhein..."></textarea>
+                </div>
+                <button type="submit" class="submit-inquiry-btn">Inquiry Bhejein</button>
+            </form>
+        </div>
+    </div>
+    <div id="editProfileModal" class="custom-modal" style="display:none;">
+    <div class="modal-content profile-modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-edit"></i> Edit Seller Profile</h3>
+            <span class="close-btn" onclick="toggleEditModal(false)">&times;</span>
+        </div>
+        
+        <div class="modal-body-scrollable">
+            <div class="management-section">
+                <div class="edit-card">
+                   <!-- Banner & Logo Combined Section -->
+<div class="banner-edit" onclick="document.getElementById('bannerInput').click()" style="cursor: pointer; position: relative; overflow: visible !important;">
+    
+    <!-- Banner Image -->
+    <img src="https://via.placeholder.com/800x300" id="previewBanner" class="dash-banner">
+    <div class="edit-overlay"><i class="fas fa-camera"></i> Change Banner</div>
+    
+    <!-- Hidden Banner Input -->
+    <input type="file" id="bannerInput" hidden accept="image/*" onchange="previewImage(this, 'previewBanner')">
+
+    <!-- Logo Wrapper (Banner ke andar hi rahega design ke liye) -->
+    <div class="logo-edit-wrapper" onclick="event.stopPropagation(); document.getElementById('logoInput').click();" style="cursor: pointer; position: absolute; bottom: -40px; left: 20px; z-index: 999;">
+        
+        <img src="https://via.placeholder.com/100" id="previewLogo" class="dash-logo">
+        <div class="logo-overlay"><i class="fas fa-camera"></i></div>
+        
+        <!-- Hidden Logo Input -->
+        <input type="file" id="logoInput" hidden accept="image/*" onchange="previewImage(this, 'previewLogo')">
+    </div>
+</div>
+                    <div class="profile-form">
+                        <div class="input-group">
+                            <label><i class="fas fa-store"></i> Shop Name</label>
+                            <input type="text" id="shopNameInput" placeholder="Apni dukan ka naam likhein">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-user"></i> Owner Name</label>
+                            <input type="text" id="ownerName" placeholder="Malik ka naam">
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label><i class="fas fa-phone"></i> Mobile</label>
+                                <input type="tel" id="mobileNumber">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" id="email">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Address</label>
+                            <textarea id="shopAddress" rows="2"></textarea>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>City</label>
+                                <input type="text" id="city">
+                            </div>
+                            <div class="input-group">
+                                <label>Pincode</label>
+                                <input type="number" id="pincode">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-align-left"></i> Shop Description</label>
+                            <textarea id="shopDesc" rows="3"></textarea>
+                        </div>
+                        <button class="btn-save-profile" onclick="updateSellerProfile()">
+                            <i class="fas fa-save"></i> Save Profile Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+  <!-- Ye upar honi chahiye -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script src="seller_dashboard.js"></script>
+</body>
+</html>

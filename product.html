@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | UMA BAZAR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="product.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="image-section">
+        <div class="top-nav-icons">
+            <button onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+            <div class="right-icons">
+                <!-- Wishlist Page Open karne wala extra button hata diya hai -->
+                <button onclick="addToWishlist()" style="background:none; border:none; cursor:pointer;">
+                    <i id="wishIcon" class="far fa-heart" style="font-size: 24px;"></i>
+                </button>
+                <button onclick="shareProduct()"><i class="fab fa-whatsapp"></i></button>
+            </div>
+        </div>
+        
+        <div class="main-display">
+            <img id="mainImg" src="https://via.placeholder.com/400" alt="Product Image">
+        </div>
+        
+        <div class="thumb-list" id="thumbGroup">
+            <!-- Thumbnails yahan dynamically aayenge -->
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h1 id="pName" class="product-title">Loading...</h1>
+        <div class="price-container">
+            <span class="currency">₹</span><span id="pPrice" class="amount">0</span>
+            <span id="pDiscount" class="discount-tag">Special Price</span>
+        </div>
+
+        <div id="pStock" class="stock-status">Checking stock...</div>
+
+        <hr class="divider">
+
+        <div class="trust-card">
+            <div class="info-row">
+                <i class="fas fa-bolt"></i>
+                <span><b>2 Hour Delivery</b> in your Village</span>
+            </div>
+            <div class="info-row">
+                <i class="fas fa-store"></i>
+               <!-- Is line ko JS apne aap handle karega -->
+<span>Sold by: <b id="shopName">Loading Shop...</b></span>
+            </div>
+        </div>
+
+        <div class="qty-control">
+            <span>Select Quantity:</span>
+            <div class="qty-stepper">
+                <button onclick="updateQty(-1)">-</button>
+                <span id="qtyVal">1</span>
+                <button onclick="updateQty(1)">+</button>
+            </div>
+        </div>
+
+        <div class="description-box">
+            <h3>About this item</h3>
+            <p id="pDesc">Loading details...</p>
+        </div>
+    </div>
+
+    <div class="bottom-actions">
+        <!-- Add to Cart pehle hi hata hua hai, Buy Now bacha hai -->
+        <button class="btn-buy" onclick="buyNow()">Buy Now</button>
+    </div>
+</div>
+
+<script src="product.js"></script>
+</body>
+</html>

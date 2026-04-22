@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mera Profile | UMA BAZAR</title>
+    
+    <link rel="stylesheet" href="user.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div class="profile-header">
+    <div class="user-pic">
+        <img id="user-img" src="" alt="Profile" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: none; border: 3px solid #fff;">
+        <i id="user-icon" class="fa fa-user" style="font-size: 40px; color: #fff;"></i>
+    </div>
+    <h2 id="userNameDisplay">Hello, Customer!</h2>
+    <p id="userPhoneDisplay">+91 0000000000</p>
+</div>
+
+<div class="container">
+    <div class="menu-card">
+        <a href="my_orders.html" class="menu-item">
+            <i class="fa fa-box"></i>
+            <div class="text">My Orders</div>
+            <span class="status-badge" id="orderCount">0</span>
+            <i class="fa fa-chevron-right arrow"></i>
+        </a>
+
+        
+
+    <div class="menu-card">
+        <a href="edit_profile.html" class="menu-item">
+            <i class="fa fa-user-edit"></i>
+            <div class="text">Edit Info</div>
+            <i class="fa fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="addresses.html" class="menu-item">
+            <i class="fa fa-map-marker-alt"></i>
+            <div class="text">Saved Addresses</div>
+            <i class="fa fa-chevron-right arrow"></i>
+        </a>
+        
+        <a href="wishlist.html" class="menu-item">
+            <i class="fa fa-heart"></i>
+            <div class="text">Wishlist</div>
+            <i class="fa fa-chevron-right arrow"></i>
+        </a>
+    </div>
+
+    <div class="menu-card">
+        <a href="https://wa.me/919201380750" class="menu-item" target="_blank">
+            <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+            <div class="text">Help</div>
+            <i class="fa fa-chevron-right arrow"></i>
+        </a>
+        <a href="offers.html" class="menu-item">
+            <i class="fa fa-tag" style="color: #f1c40f;"></i>
+            <div class="text">Offer aur Coupons</div>
+            <i class="fa fa-chevron-right arrow"></i>
+        </a>
+    </div>
+
+    <div class="menu-card">
+        <div class="menu-item logout-btn" onclick="userLogout()" style="cursor: pointer;">
+            <i class="fa fa-sign-out-alt"></i>
+            <div class="text">Log Out</div>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="nav-link">
+        <i class="fa fa-home"></i><span>Home</span>
+    </a>
+
+    </a>
+    <a href="user.html" class="nav-link active"> <i class="fa fa-user"></i><span>Profile</span>
+    </a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="user.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+:root {
+    --primary: #2874f0;
+    --success: #4caf50;
+    --grey: #878787;
+    --light-grey: #f0f2f5;
+}
+
+body { font-family: 'Poppins', sans-serif; background: var(--light-grey); margin: 0; }
+
+.tracking-container { max-width: 500px; margin: 0 auto; background: white; min-height: 100vh; }
+
+.tracking-header { 
+    padding: 15px; display: flex; align-items: center; gap: 15px; 
+    background: white; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 10;
+}
+.back-btn { color: #333; font-size: 20px; text-decoration: none; }
+.tracking-header h1 { font-size: 18px; margin: 0; }
+
+.order-summary-card { padding: 15px; border-bottom: 8px solid var(--light-grey); }
+.order-id-row { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 14px; }
+.order-item-row { display: flex; gap: 15px; align-items: center; }
+#item-img { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; border: 1px solid #eee; }
+.item-meta h3 { font-size: 15px; margin: 0 0 5px; }
+.item-meta p { font-size: 13px; color: var(--grey); margin: 0; }
+
+/* Timeline CSS */
+.status-timeline { padding: 25px 20px; }
+.timeline-step { display: flex; gap: 20px; position: relative; padding-bottom: 30px; }
+
+/* Verticle Line */
+.timeline-step::before {
+    content: ''; position: absolute; left: 19px; top: 35px;
+    width: 2px; height: calc(100% - 30px); background: #ddd;
+}
+.timeline-step:last-child::before { display: none; }
+
+.icon-box {
+    width: 40px; height: 40px; border-radius: 50%; background: #eee;
+    display: flex; align-items: center; justify-content: center; color: white;
+    z-index: 2; transition: 0.3s;
+}
+
+.timeline-step.active .icon-box { background: var(--success); }
+.timeline-step.active .step-content h4 { color: var(--success); }
+.timeline-step.active + .timeline-step::before { background: var(--success); }
+
+.step-content h4 { font-size: 14px; margin: 0 0 4px; color: var(--grey); }
+.step-content p { font-size: 12px; color: var(--grey); margin: 0; }
+
+.delivery-info { padding: 15px; border-top: 8px solid var(--light-grey); }
+.info-row { display: flex; gap: 15px; align-items: flex-start; }
+.info-label { font-size: 12px; color: var(--grey); margin: 0; }
+.info-value { font-size: 14px; font-weight: 500; margin: 4px 0 0; }
+
+.action-footer { padding: 20px; position: fixed; bottom: 0; width: 100%; max-width: 500px; box-sizing: border-box; background: white; }
+.btn-support { 
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #333; color: white; padding: 12px; border-radius: 8px; text-decoration: none; width: 100%;
+}

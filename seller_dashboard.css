@@ -1,0 +1,547 @@
+/* --- 1. GLOBAL RESET & DREAM LOOM PALETTE --- */
+:root {
+    --earth-clay: #C65D3B;
+    --indigo-night: #2E3A8C;
+    --haldi-glow: #E9B44C;
+    --patina-green: #3A6A59;
+    --khadi-offwhite: #F6F1E7;
+    --charcoal: #222222;
+    --brass-foil: rgba(212, 160, 23, 0.4);
+    --soft-blush: #EED5D2;
+    --sidebar-width: 260px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--khadi-offwhite);
+    color: var(--charcoal);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- 2. SIDEBAR NAVIGATION --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--indigo-night);
+    color: white;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: var(--transition);
+}
+
+.sidebar .logo {
+    padding: 30px 25px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar .logo h2 {
+    color: var(--haldi-glow);
+    letter-spacing: 2px;
+    font-size: 24px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 20px 0;
+    flex-grow: 1;
+}
+
+.sidebar ul li {
+    padding: 15px 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: var(--transition);
+    color: rgba(255,255,255,0.7);
+}
+
+.sidebar ul li i { font-size: 18px; }
+
+.sidebar ul li:hover, .sidebar ul li.active {
+    background: rgba(255,255,255,0.1);
+    color: var(--haldi-glow);
+    border-left: 4px solid var(--haldi-glow);
+}
+
+.logout {
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.logout button {
+    width: 100%;
+    background: var(--earth-clay);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* --- 3. MAIN CONTENT AREA --- */
+.main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    padding: 30px;
+    transition: var(--transition);
+}
+
+/* --- 4. SHOWROOM HEADER (YouTube Style) --- */
+.showroom-header {
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+    border: 1px solid var(--brass-foil);
+}
+
+.banner-box {
+    height: 250px;
+    position: relative;
+    background: var(--charcoal);
+}
+
+.banner-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.5));
+}
+
+.edit-banner-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- 5. BRANDING & PROFILE OVERLAP --- */
+/* --- 5. BRANDING & PROFILE OVERLAP (FIXED) --- */
+.branding-container {
+    padding: 0 40px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    margin-top: -60px; /* Logo ko thoda upar uthane ke liye */
+    position: relative;
+    z-index: 10;
+    gap: 20px;
+    background: white; /* White background taaki text saaf dikhe */
+    border-radius: 0 0 30px 30px;
+}
+
+.brand-main {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.brand-logo-wrap {
+    width: 140px; 
+    height: 140px;
+    background: white;
+    border-radius: 25px;
+    padding: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.brand-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.brand-text-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 45px; /* SABSE ZAROORI: Text ko overlap se bachane ke liye */
+}
+
+.brand-text-details h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--indigo-night);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.tagline {
+    margin: 4px 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.brand-stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* --- 6. ACTION BUTTONS (FIXED) --- */
+.brand-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 45px; /* Buttons ko bhi text ke sath align karne ke liye */
+}
+
+.btn-direct-chat {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(37,211,102,0.3);
+    transition: 0.3s;
+}
+
+.btn-wholesale-trigger {
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-direct-chat:hover, .btn-wholesale-trigger:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+/* --- 7. NAVIGATION TABS --- */
+.showroom-nav {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--brass-foil);
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    padding: 15px 0;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-btn.active {
+    color: var(--indigo-night);
+}
+
+.nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--haldi-glow);
+}
+
+/* --- 8. PRODUCT GRID (MASONRY) --- */
+.inventory-section { padding-top: 10px; }
+
+.dynamic-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid var(--khadi-offwhite);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* --- 9. WHOLESALE MODAL --- */
+.custom-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 35px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 500px;
+    animation: bloom 0.4s ease-out;
+}
+
+@keyframes bloom {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+.input-group input, .input-group textarea, .input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--khadi-offwhite);
+    border-radius: 12px;
+    background: #fdfdfd;
+}
+
+.submit-inquiry-btn {
+    width: 100%;
+    background: var(--indigo-night);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* --- 10. MOBILE RESPONSIVENESS --- */
+@media (max-width: 992px) {
+    .sidebar { left: -100%; }
+    .main-content { margin-left: 0; width: 100%; }
+    #nav-toggle:checked + .mobile-menu-btn + .sidebar { left: 0; }
+}
+
+@media (max-width: 768px) 
+{
+    .branding-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: -50px;
+    }
+    .brand-main { flex-direction: column; align-items: center; }
+    .brand-actions { margin-top: 20px; }
+    .banner-box { height: 180px; }
+}
+.btn-edit-profile-trigger {
+    background: rgba(46, 58, 140, 0.1);
+    border: 1px solid var(--indigo-night);
+    color: var(--indigo-night);
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.btn-edit-profile-trigger:hover {
+    background: var(--indigo-night);
+    color: white;
+}
+
+.profile-modal-content {
+    max-width: 600px !important;
+    width: 95%;
+}
+
+.modal-body-scrollable {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Scrollbar styling for a cleaner look */
+.modal-body-scrollable::-webkit-scrollbar { width: 5px; }
+.modal-body-scrollable::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+
+.input-row { display: flex; gap: 15px; }
+.input-row .input-group { flex: 1; }
+/* --- Dream Loom Modal Styling --- */
+.custom-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Darker backdrop for premium feel */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: #1a1a1a; /* Dark theme */
+    color: #fff;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 20px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* --- Image Preview Fix (Jo badi ho rahi thi) --- */
+/* --- CSS FIX FOR LOGO VISIBILITY --- */
+
+/* --- Banner aur Logo ka overlap fix --- */
+.banner-edit {
+    position: relative;
+    width: 100%;
+    height: 180px; /* Thodi height badha di premium look ke liye */
+    background: #222;
+    border-radius: 15px;
+    margin-bottom: 70px; /* SABSE ZAROORI: Isse niche ka form niche khisak jayega */
+    cursor: pointer;
+    overflow: visible !important; /* Taaki logo niche se bahar dikhe */
+    border: 1px solid #333;
+}
+
+.dash-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+/* --- Profile Image (Logo) Styling --- */
+.logo-edit-wrapper {
+    position: absolute;
+    bottom: -50px; /* Banner ke thoda niche latkega */
+    left: 30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 5px solid #1a1a1a; /* Dark theme border */
+    background: #333;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.dash-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Text Labels (Jo tumne kaha "likha hota hai") --- */
+.edit-overlay, .logo-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: 0.3s;
+    text-align: center;
+    padding: 5px;
+}
+
+/* Hover karne par text saaf dikhega */
+.banner-edit:hover .edit-overlay, 
+.logo-edit-wrapper:hover .logo-overlay {
+    opacity: 1;
+}
+
+/* --- Form Positioning --- */
+.profile-form {
+    margin-top: 20px; /* Extra gap taaki logo form ke labels par na chade */
+    clear: both;
+}.banner-edit:hover .edit-overlay, 
+.logo-edit-wrapper:hover .logo-overlay {
+    opacity: 1;
+}
+
+/* --- Save Button --- */
+.btn-save-profile {
+    width: 100%;
+    background: linear-gradient(45deg, #ff9800, #f44336);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-save-profile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+}
+
+/* Modal Close Button */
+.close-btn {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}

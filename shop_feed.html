@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Profile | UMA BAZAR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="shop_feed.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="profile-container">
+    <!-- Top Banner & Logo Section -->
+    <div class="profile-header">
+        <div class="banner-box">
+            <img src="https://via.placeholder.com/800x300" id="shopBanner" class="banner-img">
+            <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+        </div>
+        
+        <div class="logo-wrapper">
+            <img src="https://via.placeholder.com/100" id="shopLogo" class="shop-logo">
+        </div>
+    </div>
+
+    <!-- Middle: Shop Info Section -->
+    <div class="shop-details">
+        <h2 id="shopName" class="shop-name">Loading Shop...</h2>
+        <div class="rating-badge">
+            <i class="fas fa-star"></i> <span id="shopRating">4.8</span> | Verified Seller
+        </div>
+        <div class="shop-header-flex">
+   <button onclick="toggleFavorite('SELLER_ID_HERE')">Favourite</button>
+        
+    </button>
+</div>
+        
+        <div class="stats-row">
+            <div class="stat-item">
+                <span id="totalProducts" class="stat-val">0</span>
+                <span class="stat-label">Products</span>
+            </div>
+            <div class="stat-item">
+                <span id="joinedDate" class="stat-val">Oct 2025</span>
+                <span class="stat-label">Joined</span>
+            </div>
+        </div>
+
+        <p class="shop-address"><i class="fas fa-map-marker-alt"></i> <span id="shopAddress">Killod, Khandwa, MP</span></p>
+        
+        <div class="action-buttons">
+            <button class="btn-contact" onclick="contactSeller()"><i class="fab fa-whatsapp"></i> Contact Seller</button>
+        </div>
+    </div>
+
+    <!-- Tabs: Products & Reviews -->
+    <div class="profile-tabs">
+        <div class="tab-btn active" onclick="switchTab('products')">All Products</div>
+        <div class="tab-btn" onclick="switchTab('reviews')">Reviews</div>
+    </div>
+
+    <!-- Bottom: Content Section -->
+    <div id="productsGrid" class="products-grid">
+        <!-- Products yahan load honge -->
+    </div>
+
+    <!-- Bottom: Content Section -->
+    <div id="productsGrid" class="products-grid">
+        <!-- Products yahan load honge -->
+    </div>
+
+    <div id="reviewsSection" class="reviews-list" style="display: none; padding: 15px;">
+        
+        <!-- --- REVIEW UPLOAD FORM START --- -->
+        <div class="review-upload-card" id="reviewFormContainer">
+            <h3>Product Kaisa Laga? ⭐</h3>
+            <div class="star-rating">
+                <input type="radio" name="rate" id="rate-5" value="5"><label for="rate-5" class="fas fa-star"></label>
+                <input type="radio" name="rate" id="rate-4" value="4"><label for="rate-4" class="fas fa-star"></label>
+                <input type="radio" name="rate" id="rate-3" value="3"><label for="rate-3" class="fas fa-star"></label>
+                <input type="radio" name="rate" id="rate-2" value="2"><label for="rate-2" class="fas fa-star"></label>
+                <input type="radio" name="rate" id="rate-1" value="1"><label for="rate-1" class="fas fa-star"></label>
+            </div>
+            <textarea id="reviewComment" placeholder="Apna anubhav likhein (Quality, Delivery etc.)"></textarea>
+            
+            <div class="file-input-wrapper">
+                <button class="btn-upload-img" onclick="document.getElementById('reviewImgInput').click()">
+                    <i class="fas fa-camera"></i> Photo Dalein
+                </button>
+                <input type="file" id="reviewImgInput" accept="image/*" style="display:none">
+            </div>
+            
+            <button class="btn-submit-review" onclick="submitUserReview()">Submit Review</button>
+        </div>
+        <!-- --- REVIEW UPLOAD FORM END --- -->
+
+        <hr class="divider">
+        
+        <div id="allReviewsContainer">
+            <!-- Purane reviews yahan dikhenge -->
+            <p style="text-align:center; padding: 20px;">Loading reviews...</p>
+        </div>
+    </div>
+<script src="shop_feed.js"></script>
+</body>
+</html>

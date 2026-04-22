@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Loom | My Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        :root {
+            --primary: #FF9933; /* Dream Loom Saffron */
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        .profile-header {
+            background: var(--dark);
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .avatar-container {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .avatar-container img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: -30px auto 0;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            box-sizing: border-box;
+            background: #fafafa;
+        }
+
+        .btn-save {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-save:active { transform: scale(0.98); }
+
+        #status {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            z-index: 1000;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #888;
+            font-size: 11px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-link.active { color: var(--primary); }
+        .nav-link i { font-size: 20px; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-header">
+        <div class="avatar-container">
+            <img src="https://ui-avatars.com/api/?name=User&background=FF9933&color=fff" id="displayAvatar">
+        </div>
+        <h2 id="displayName" style="margin:0">Loading...</h2>
+        <p id="displayEmail" style="font-size: 12px; opacity: 0.8;">...</p>
+    </div>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="input-group">
+                <label>FULL NAME</label>
+                <input type="text" id="fullName" placeholder="Enter your name">
+            </div>
+
+            <div class="input-group">
+                <label>MOBILE NUMBER</label>
+                <input type="tel" id="mobile" placeholder="Enter mobile number">
+            </div>
+
+            <div class="input-group">
+                <label>FULL ADDRESS</label>
+                <textarea id="address" rows="3" placeholder="Enter your delivery address"></textarea>
+            </div>
+
+            <button class="btn-save" onclick="saveProfile()">
+                <i class="fas fa-check-circle"></i> Save Profile
+            </button>
+            
+            <p id="status"></p>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-link"><i class="fa fa-home"></i>Home</a>
+        <a href="user.html" class="nav-link active"><i class="fa fa-user"></i>Profile</a>
+    </div>
+
+    <script>
+        // 1. Correct Initialization
+        const supabaseUrl = 'https://bzdqxfxjugirfixcpgxg.supabase.co'; 
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ6ZHF4ZnhqdWdpcmZpeGNwZ3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI4Nzc0MjMsImV4cCI6MjA4ODQ1MzQyM30.QyS9xsTCPcjjTyraFA3JOAJW2_siMcaIpOvFRVEwD3E'; 
+        
+        // Is line ko dhyan se dekho, yahi missing tha
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        // 2. Load Profile on Page Start
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const { data: { session }, error: sessionError } = await _supabase.auth.getSession();
+                
+                if (session) {
+                    const user = session.user;
+                    document.getElementById('displayEmail').innerText = user.email;
+                    
+                    const { data, error } = await _supabase
+                        .from('profiles')
+                        .select('*')
+                        .eq('id', user.id)
+                        .single();
+
+                    if (data) {
+                        document.getElementById('fullName').value = data.full_name || '';
+                        document.getElementById('mobile').value = data.mobile || '';
+                        document.getElementById('address').value = data.address || '';
+                        document.getElementById('displayName').innerText = data.full_name || 'Dream Loom User';
+                        
+                        if(data.full_name) {
+                            document.getElementById('displayAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.full_name)}&background=FF9933&color=fff`;
+                        }
+                    } else {
+                        document.getElementById('displayName').innerText = "New User";
+                    }
+                } else {
+                    window.location.href = 'login.html'; 
+                }
+            } catch (err) {
+                console.error("Error loading profile:", err);
+            }
+        });
+
+        // 3. Save/Update Profile Logic
+        async function saveProfile() {
+            const status = document.getElementById('status');
+            status.innerText = "Saving...";
+            status.style.color = "orange";
+
+            try {
+                const { data: { session } } = await _supabase.auth.getSession();
+                if (!session) {
+                    status.innerText = "Error: Session expired. Login again.";
+                    return;
+                }
+
+                const userId = session.user.id;
+                const profileUpdates = {
+                    id: userId,
+                    full_name: document.getElementById('fullName').value,
+                    mobile: document.getElementById('mobile').value,
+                    address: document.getElementById('address').value,
+                    updated_at: new Date()
+                };
+
+                const { error } = await _supabase
+                    .from('profiles')
+                    .upsert(profileUpdates);
+
+                if (error) {
+                    status.innerText = "Error: " + error.message;
+                    status.style.color = "red";
+                } else {
+                    status.innerText = "Profile Saved Successfully! ✨";
+                    status.style.color = "green";
+                    document.getElementById('displayName').innerText = profileUpdates.full_name;
+                    document.getElementById('displayAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(profileUpdates.full_name)}&background=FF9933&color=fff`;
+                    
+                    setTimeout(() => { status.innerText = ""; }, 3000);
+                }
+            } catch (err) {
+                status.innerText = "Connection error!";
+                status.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
